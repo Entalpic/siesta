@@ -94,8 +94,8 @@ def quickstart_project(
     ``.gitignore``, Sphinx documentation (via ``siesta docs init``), and recommended
     local Agent Assets (via ``siesta agents quickstart``).
 
-    Default project layout is a library with a ``src/`` folder. Use ``--as-app`` for a
-    single-file script or ``--as-pkg`` for a package without ``src/``.
+    Default project layout is a library with a ``src/`` folder. Use ``--as-app`` for an
+    application (uv ``--app`` layout with a console-script entry point) or ``--as-pkg`` for a package without ``src/``.
 
     By default (non-interactive), each step is enabled using CLI defaults. Explicit
     flags always win — ``--no-tests`` skips tests regardless of defaults. Use ``-i`` /
@@ -110,7 +110,8 @@ def quickstart_project(
     Parameters
     ----------
     as_app : bool, optional
-        Initialize the project as a single-file app script instead of a library.
+        Initialize the project as an application (uv ``--app`` layout with a
+        console-script entry point) instead of a library.
     as_pkg : bool, optional
         Initialize as a package with a package structure in the root directory
         (no ``src/`` layout).
