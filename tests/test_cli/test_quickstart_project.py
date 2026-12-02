@@ -55,8 +55,11 @@ def test_quickstart_project_as_app(tmp_path_chdir, capture_output):
             assert e.code == 0
 
     assert "Failed to build the docs" not in output.getvalue()
-    # Should not have src directory for app
-    assert not Path(tmp_path_chdir, "src").exists()
+    # uv >= 0.13 app layout: src/<name>/ with a console-script entry point, not a lib
+    pkg_dir = Path(tmp_path_chdir, "src", tmp_path_chdir.name)
+    assert (pkg_dir / "__init__.py").exists()
+    assert not (pkg_dir / "py.typed").exists()
+    assert "[project.scripts]" in Path(tmp_path_chdir, "pyproject.toml").read_text()
     # But should still have docs
     assert Path(tmp_path_chdir, "docs").exists()
 
